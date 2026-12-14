@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-PYLJUqhBTx2IMbd+pNf4Dg7Pn1eBN9e4DZh9+9rN/lQ=' 'unsafe-hashes' 'sha256-q3nqK4VzeI/SowYCYQ/tCfo056B/JMutuSpzbJbHczk=' 'sha256-kFAIUwypIt04FgLyVU63Lcmp2AQimPh/TdYjy04Flxs='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ELYcvfLRfvvvNmZ2pcMG8BCAzsQsSlYRBqtw7HAadzw='; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#090F1D">
+<meta name="theme-color" content="#1E0F45">
 <title>Supprimer son compte CartaVerse · Delete your CartaVerse account</title>
 <link rel="icon" href="logo.png">
 <!--
@@ -16,247 +16,218 @@
   compte : un dans l'application, et une page web accessible SANS installer
   l'application. C'est cette page.
 
-  Volontairement sans script et sans police distante : elle doit s'afficher
-  partout, y compris depuis le formulaire de revue de Google, et elle ne doit
-  contacter personne. Seule ressource : logo.png, servi par la même origine
-  (icône de l'appli, story 0521, tools/icone/generer_icone.py).
+  Story 0655 — dans la DA du site vitrine. Le texte est écrit ici, à la main ;
+  la feuille de style et la CSP, elles, sont recopiées par le générateur de la
+  politique (dépôt de l'appli, apps/tcgmultiversus) :
+    REGENERER_PAGE_CONFIDENTIALITE=1 flutter test test/features/settings/page_confidentialite_en_ligne_test.dart
+  Les deux pages ont ainsi la même feuille, la même empreinte et la même CSP.
 
-  Sécurité (2026-11-04) : GitHub Pages ne permet pas d'en-têtes HTTP ; la
-  politique de contenu passe donc par la balise meta. Elle n'autorise que la
-  feuille de style de cette page, par son empreinte (sha256 du contenu de la
-  balise style, en base64), les attributs style des deux paragraphes
-  (unsafe-hashes, leurs empreintes) et les images de la même origine.
-  Modifier le style sans recalculer les empreintes le fait ignorer.
+  Volontairement sans script et sans ressource d'un autre domaine : elle doit
+  s'afficher partout, y compris depuis le formulaire de revue de Google, et
+  elle ne doit contacter personne. Ressources : logo.png et fonts/, servis par
+  la même origine.
 -->
-<style>
+<style>  @font-face { font-family: "Bricolage Grotesque"; font-weight: 400; font-display: swap; src: url("fonts/bricolage-400.woff2") format("woff2"); }
+  @font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url("fonts/bricolage-700.woff2") format("woff2"); }
+  @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("fonts/bricolage-800.woff2") format("woff2"); }
   :root {
     color-scheme: dark;
-    --fond: #090F1D; --surface: #111a2e; --surface2: #17223a;
-    --texte: #e8ecf7; --doux: #9aa6c4; --bord: #24314f;
-    --violet: #8b5cf6; --magenta: #d946ef; --cyan: #67e8f9;
+    --fond: #1E0F45; --surface: #2D1A63; --texte: #FFF8F0; --doux: #CBBEF2;
+    --encre: #0E0626; --creme: #FFF8F0; --surCreme: #3B2E63; --violet: #7C3AED;
+    --violetFonce: #5B21B6; --jaune: #FFD23F; --corail: #FF6B57; --cyan: #3DD9EB;
+    --vert: #B8F15A; --rose: #FF8AD8; --points: rgba(203, 190, 242, .13);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--fond); color: var(--texte);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background-image: radial-gradient(60rem 30rem at 50% -10rem,
-      rgba(139, 92, 246, .28), transparent 70%);
-    background-repeat: no-repeat;
+    font: 17px/1.6 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-image: radial-gradient(var(--points) 1.5px, transparent 1.6px);
+    background-size: 22px 22px; overflow-wrap: anywhere;
   }
-  main { margin: 0 auto; padding: 2.5rem 1.25rem 3rem; max-width: 44rem; }
-  .entete { text-align: center; margin-bottom: 2rem; }
-  .entete img {
-    width: 96px; height: 96px; border-radius: 22px;
-    box-shadow: 0 10px 40px rgba(217, 70, 239, .35);
-  }
-  .marque {
-    margin: .9rem 0 0; font-size: .95rem; font-weight: 700;
-    letter-spacing: .12em; text-transform: uppercase;
-    background: linear-gradient(90deg, var(--violet), var(--magenta));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  h1 { font-size: 1.85rem; line-height: 1.2; margin: .35rem 0 .6rem; }
-  .chapo { color: var(--doux); margin: 0 auto; max-width: 34rem; }
-  .langues { margin-top: 1.1rem; }
-  .langues a {
-    display: inline-block; margin: 0 .2rem; padding: .25rem .9rem;
-    border: 1px solid var(--bord); border-radius: 999px;
-    color: var(--texte); text-decoration: none; font-size: .85rem;
-  }
-  .langues a:hover { border-color: var(--cyan); }
-  h2 { font-size: 1.15rem; margin: 2.2rem 0 .8rem; }
-  .carte {
-    background: var(--surface); border: 1px solid var(--bord);
-    border-radius: 16px; padding: 1.1rem 1.25rem; margin: .9rem 0;
-  }
-  .carte h3 {
-    display: flex; align-items: center; gap: .7rem;
-    margin: 0 0 .5rem; font-size: 1.05rem;
-  }
-  .num {
-    flex: none; width: 2rem; height: 2rem; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-weight: 800; color: var(--fond);
-    background: linear-gradient(135deg, var(--violet), var(--magenta));
-  }
-  .badge {
-    margin-left: auto; font-size: .75rem; font-weight: 700;
-    padding: .15rem .6rem; border-radius: 999px;
-    color: var(--cyan); border: 1px solid rgba(103, 232, 249, .45);
-  }
-  .carte p { margin: .5rem 0 0; }
-  .chemin {
-    display: inline-block; padding: .15rem .55rem; border-radius: 8px;
-    background: var(--surface2); border: 1px solid var(--bord);
-    font-weight: 700;
-  }
-  a { color: var(--cyan); }
-  ul.coches { list-style: none; padding: 0; margin: 0; }
-  ul.coches li { position: relative; padding: .35rem 0 .35rem 1.9rem; }
-  ul.coches li::before {
-    content: "✓"; position: absolute; left: 0; top: .35rem;
-    width: 1.3rem; height: 1.3rem; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: .8rem; font-weight: 800; color: var(--fond);
-    background: var(--cyan);
-  }
-  .avertissement {
-    border: 1px solid rgba(217, 70, 239, .45); border-radius: 16px;
-    background: rgba(217, 70, 239, .07); padding: .4rem 1.25rem;
-  }
-  .avertissement h2 { margin-top: .9rem; color: #f0abfc; }
-  .avertissement li { margin: .45rem 0; }
-  .note { color: var(--doux); font-size: .9rem; }
-  hr { border: 0; border-top: 1px solid var(--bord); margin: 3.5rem 0 2.5rem; }
-  footer {
-    margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord);
-    font-size: .85rem; color: var(--doux); text-align: center;
-  }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { text-wrap: balance; letter-spacing: -.025em; }
+  a { color: var(--jaune); font-weight: 700; }
+  a:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; border-radius: 6px; }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; }
+  .icone { width: 84px; height: 84px; border-radius: 22px; border: 3px solid var(--encre); box-shadow: 5px 5px 0 var(--encre); display: block; }
+  .nom { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+  .verse { color: var(--encre); background: var(--jaune); padding: 0 .18em; border-radius: 4px; margin-left: .04em; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; font-weight: 800; }
+  .chapo { color: var(--doux); max-width: 34rem; font-size: 1.08rem; }
+  .langues { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .langues a { text-decoration: none; padding: 5px 16px; border-radius: 999px; border: 3px solid var(--encre); background: var(--surface); color: var(--texte); font-size: .95rem; box-shadow: 3px 3px 0 var(--encre); }
+  .langues a[aria-current] { background: var(--jaune); color: var(--encre); }
+  .bandes { display: grid; grid-template-columns: repeat(5, 1fr); height: 12px; margin: 36px 0 8px; border: 3px solid var(--encre); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--encre); }
+  .bandes i:nth-child(1) { background: var(--jaune); }
+  .bandes i:nth-child(2) { background: var(--corail); }
+  .bandes i:nth-child(3) { background: var(--cyan); }
+  .bandes i:nth-child(4) { background: var(--vert); }
+  .bandes i:nth-child(5) { background: var(--rose); }
+  h2 { font-size: 1.45rem; font-weight: 800; margin: 44px 0 18px; line-height: 1.25; }
+  h2 .num { display: inline-block; font-size: .8rem; font-weight: 800; letter-spacing: .08em; color: var(--jaune); margin-right: 10px; vertical-align: .25em; }
+  .case { background: var(--creme); color: var(--encre); border: 3px solid var(--encre); border-radius: 20px; box-shadow: 6px 6px 0 var(--encre); padding: 26px 22px 20px; position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .case a { color: var(--violetFonce); }
+  .case a:focus-visible { outline-color: var(--encre); }
+  .case .doux { color: var(--surCreme); font-size: .95rem; }
+  .etiquette { position: absolute; left: 16px; top: -16px; padding: 2px 12px; border-radius: 8px; background: var(--jaune); border: 3px solid var(--encre); box-shadow: 2px 2px 0 var(--encre); color: var(--encre); font-weight: 800; font-size: .9rem; }
+  .chemins { display: grid; gap: 30px; margin-top: 30px; }
+  @media (min-width: 700px) { .chemins { grid-template-columns: 1fr 1fr; } }
+  .case h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.25; }
+  .delai { justify-self: start; font-size: .82rem; font-weight: 800; padding: 2px 11px; border-radius: 999px; border: 2px solid var(--encre); }
+  .delai.vite { background: var(--vert); }
+  .delai.mail { background: var(--cyan); }
+  .chemin { display: inline-block; justify-self: start; background: var(--violet); color: var(--creme); font-weight: 700; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--encre); }
+  .case .adresse { justify-self: start; background: var(--jaune); color: var(--encre); font-weight: 800; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--encre); text-decoration: none; }
+  ul.coches { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.coches li { position: relative; padding-left: 38px; }
+  ul.coches li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 7px; background: var(--vert); border: 2px solid var(--encre); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+  .case.corail { background: var(--corail); }
+  .case.corail .etiquette { background: var(--creme); }
+  .case.corail ul { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+  .case.sombre { background: var(--surface); color: var(--texte); }
+  .case.sombre a { color: var(--jaune); }
+  .separation { border: 0; border-top: 3px dashed rgba(203, 190, 242, .35); margin: 64px 0 40px; }
+  .fait-foi { background: var(--surface); border: 3px solid var(--encre); border-radius: 14px; padding: 10px 14px; color: var(--doux); font-style: italic; text-align: center; box-shadow: 4px 4px 0 var(--encre); margin-top: 20px; }
+  .maj { color: var(--doux); font-size: .9rem; text-align: center; margin-top: 16px; }
+  .sommaire { margin-top: 30px; }
+  .sommaire ol { margin: 0; padding-left: 1.4em; columns: 2 15rem; column-gap: 28px; }
+  .sommaire li { break-inside: avoid; padding: 2px 0; }
+  .sommaire a { color: var(--encre); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--jaune); }
+  .sommaire a:hover { background: var(--jaune); }
+  .article p, .article ul { max-width: 68ch; }
+  .article p + p, .article p + ul, .article ul + p { margin-top: 12px; }
+  .article ul { padding-left: 1.2em; display: grid; gap: 6px; margin-bottom: 0; }
+  footer { background: var(--encre); color: var(--doux); text-align: center; font-size: .92rem; padding: 26px max(16px, env(safe-area-inset-right)) 34px max(16px, env(safe-area-inset-left)); display: grid; gap: 6px; }
 </style>
 </head>
 <body>
-<main>
-
-<header class="entete">
-  <img src="logo.png" alt="CartaVerse" width="96" height="96">
-  <p class="marque">CartaVerse</p>
-  <h1>Supprimer son compte CartaVerse</h1>
-  <p class="chapo">Deux chemins mènent au même effacement. Le premier est immédiat, le second passe par nous.</p>
-  <nav class="langues"><a href="#fr">Français</a><a href="#en" lang="en">English</a></nav>
-</header>
+<main class="page">
 
 <section id="fr">
+  <header class="entete">
+    <img class="icone" src="logo.png" alt="CartaVerse" width="84" height="84">
+    <p class="nom">Carta<span class="verse">Verse</span></p>
+    <h1>Supprimer son compte CartaVerse</h1>
+    <p class="chapo">Deux chemins mènent au même effacement. Le premier est immédiat, le second passe par nous.</p>
+    <nav class="langues" aria-label="Langue"><a href="#fr" aria-current="true">Français</a><a href="#en" lang="en">English</a></nav>
+  </header>
 
-<div class="carte">
-  <h3><span class="num">1</span> Depuis l'application <span class="badge">Immédiat</span></h3>
-  <p><span class="chemin">Paramètres → Supprimer mon compte</span></p>
-  <p>L'écran demande de retaper votre adresse e-mail (et votre second facteur,
-  s'il est activé), puis supprime le compte sans délai.</p>
-</div>
+  <div class="bandes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
-<div class="carte">
-  <h3><span class="num">2</span> Par e-mail <span class="badge">Sans l'application</span></h3>
-  <p>Écrivez à <a href="mailto:support@cartaverse.fr?subject=Suppression%20de%20mon%20compte%20CartaVerse">support@cartaverse.fr</a>
-  depuis <strong>l'adresse du compte à supprimer</strong>, avec pour objet
-  « Suppression de mon compte CartaVerse ».</p>
-  <p class="note">La demande est traitée dans le délai d'un mois prévu par le
-  RGPD (article 12.3), et en pratique bien plus vite. Écrire depuis l'adresse du
-  compte est ce qui nous permet de vérifier que la demande vient bien de vous :
-  sans cela, n'importe qui pourrait faire supprimer le compte d'un autre.</p>
-</div>
+  <div class="chemins">
+    <section class="case">
+      <span class="etiquette">01</span>
+      <h3>Depuis l'application</h3>
+      <span class="delai vite">Immédiat</span>
+      <span class="chemin">Paramètres → Supprimer mon compte</span>
+      <p>L'écran demande de retaper votre adresse e-mail (et votre second facteur, s'il est activé), puis supprime le compte sans délai.</p>
+    </section>
+    <section class="case">
+      <span class="etiquette">02</span>
+      <h3>Par e-mail</h3>
+      <span class="delai mail">Sans l'application</span>
+      <a class="adresse" href="mailto:support@cartaverse.fr?subject=Suppression%20de%20mon%20compte%20CartaVerse">support@cartaverse.fr</a>
+      <p>Écrivez depuis <strong>l'adresse du compte à supprimer</strong>, avec pour objet « Suppression de mon compte CartaVerse ».</p>
+      <p class="doux">La demande est traitée dans le délai d'un mois prévu par le RGPD (article 12.3), et en pratique bien plus vite. Écrire depuis l'adresse du compte est ce qui nous permet de vérifier que la demande vient bien de vous : sans cela, n'importe qui pourrait faire supprimer le compte d'un autre.</p>
+    </section>
+  </div>
 
-<h2>Ce qui est supprimé</h2>
-<div class="carte">
-<ul class="coches">
-  <li>le compte et son adresse e-mail ;</li>
-  <li>l'état de l'abonnement ;</li>
-  <li>les codes de secours du second facteur et le journal de leurs tentatives ;</li>
-  <li>les scans contribués et leurs images ;</li>
-  <li>les liens de partage de votre collection, les propositions d'échange
-      envoyées et reçues, et les signalements que vous avez faits ;</li>
-  <li>vos demandes au support et leurs captures d'écran ;</li>
-  <li>la collection, les decks et les préférences présents sur l'appareil.</li>
-</ul>
-</div>
+  <h2><span class="num">03</span>Ce qui est supprimé</h2>
+  <section class="case">
+    <ul class="coches">
+      <li>le compte et son adresse e-mail ;</li>
+      <li>l'état de l'abonnement ;</li>
+      <li>les codes de secours du second facteur et le journal de leurs tentatives ;</li>
+      <li>les scans contribués et leurs images ;</li>
+      <li>les liens de partage de votre collection, les propositions d'échange envoyées et reçues, et les signalements que vous avez faits ;</li>
+      <li>vos demandes au support et leurs captures d'écran ;</li>
+      <li>la collection, les decks et les préférences présents sur l'appareil.</li>
+    </ul>
+  </section>
 
-<div class="avertissement">
-<h2>Ce que nous ne promettons pas</h2>
-<ul>
-  <li>Nos <strong>sauvegardes</strong> conservent les données jusqu'à
-      <strong>60 jours</strong> : l'effacement y est complet au plus tard
-      <strong>90 jours</strong> après la demande. Nous ne faisons pas expirer une
-      archive plus vite qu'elle n'expire.</li>
-  <li>Un <strong>autre appareil resté déconnecté</strong> est nettoyé à sa
-      prochaine ouverture, pas avant. Aucun mécanisme n'efface un téléphone
-      éteint.</li>
-  <li>Votre <strong>abonnement n'est pas résilié</strong> par la suppression du
-      compte : il se gère depuis votre compte Google Play.</li>
-</ul>
-</div>
+  <h2><span class="num">04</span>Ce que nous ne promettons pas</h2>
+  <section class="case corail">
+    <span class="etiquette">À savoir</span>
+    <ul>
+      <li>Nos <strong>sauvegardes</strong> conservent les données jusqu'à <strong>60 jours</strong> : l'effacement y est complet au plus tard <strong>90 jours</strong> après la demande. Nous ne faisons pas expirer une archive plus vite qu'elle n'expire.</li>
+      <li>Un <strong>autre appareil resté déconnecté</strong> est nettoyé à sa prochaine ouverture, pas avant. Aucun mécanisme n'efface un téléphone éteint.</li>
+      <li>Votre <strong>abonnement n'est pas résilié</strong> par la suppression du compte : il se gère depuis votre compte Google Play.</li>
+    </ul>
+  </section>
 
-<h2>Supprimer ses données sans supprimer son compte</h2>
-<div class="carte">
-  <p style="margin:0">C'est un geste différent, et il existe aussi :
-  <span class="chemin">Paramètres → Supprimer mes données</span> vide la
-  collection de l'appareil et <strong>garde</strong> le compte.</p>
-</div>
-
-</section>
-
-<hr>
-
-<section id="en" lang="en">
-<header class="entete">
-  <h1>Delete your CartaVerse account</h1>
-  <p class="chapo">Two ways lead to the same erasure. The first is immediate, the second goes through us.</p>
-</header>
-
-<p class="note" style="text-align:center"><em>This translation is provided for
-convenience; only the French version above is legally binding.</em></p>
-
-<div class="carte">
-  <h3><span class="num">1</span> From the app <span class="badge">Immediate</span></h3>
-  <p><span class="chemin">Settings → Delete my account</span></p>
-  <p>The screen asks you to retype your email address (and your second factor,
-  if enabled), then deletes the account right away.</p>
-</div>
-
-<div class="carte">
-  <h3><span class="num">2</span> By email <span class="badge">Without the app</span></h3>
-  <p>Write to <a href="mailto:support@cartaverse.fr?subject=Delete%20my%20CartaVerse%20account">support@cartaverse.fr</a>
-  from <strong>the email address of the account to delete</strong>, with the
-  subject “Delete my CartaVerse account”.</p>
-  <p class="note">The request is handled within the one-month period set by the
-  GDPR (Article 12(3)), and in practice much faster. Writing from the account's
-  address is how we check that the request really comes from you: otherwise,
-  anyone could have someone else's account deleted.</p>
-</div>
-
-<h2>What is deleted</h2>
-<div class="carte">
-<ul class="coches">
-  <li>the account and its email address;</li>
-  <li>the subscription status;</li>
-  <li>the second-factor backup codes and the log of their attempts;</li>
-  <li>contributed scans and their images;</li>
-  <li>your collection sharing links, the trade offers you sent and received,
-      and the reports you made;</li>
-  <li>your support requests and their screenshots;</li>
-  <li>the collection, decks and preferences stored on the device.</li>
-</ul>
-</div>
-
-<div class="avertissement">
-<h2>What we do not promise</h2>
-<ul>
-  <li>Our <strong>backups</strong> keep data for up to <strong>60 days</strong>:
-      erasure there is complete at the latest <strong>90 days</strong> after
-      the request. We do not make an archive expire faster than it does.</li>
-  <li>Another <strong>device that stays signed out</strong> is cleaned the next
-      time it is opened, not before. No mechanism can erase a phone that is
-      switched off.</li>
-  <li>Your <strong>subscription is not cancelled</strong> by deleting the
-      account: manage it from your Google Play account.</li>
-</ul>
-</div>
-
-<h2>Delete your data without deleting your account</h2>
-<div class="carte">
-  <p style="margin:0">This is a different action, and it exists too:
-  <span class="chemin">Settings → Delete my data</span> empties the collection on
-  the device and <strong>keeps</strong> the account.</p>
-</div>
+  <h2><span class="num">05</span>Supprimer ses données sans supprimer son compte</h2>
+  <section class="case sombre">
+    <p>C'est un geste différent, et il existe aussi : <span class="chemin">Paramètres → Supprimer mes données</span> vide la collection de l'appareil et <strong>garde</strong> le compte.</p>
+  </section>
 
 </section>
+
+  <hr class="separation">
+
+  <section id="en" lang="en">
+    <header class="entete">
+      <h1>Delete your CartaVerse account</h1>
+      <p class="chapo">Two ways lead to the same erasure. The first is immediate, the second goes through us.</p>
+      <nav class="langues" aria-label="Language"><a href="#fr" lang="fr">Français</a><a href="#en" aria-current="true">English</a></nav>
+    </header>
+    <p class="fait-foi">This translation is provided for convenience; only the French version above is legally binding.</p>
+
+    <div class="bandes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="chemins">
+      <section class="case">
+        <span class="etiquette">01</span>
+        <h3>From the app</h3>
+        <span class="delai vite">Immediate</span>
+        <span class="chemin">Settings → Delete my account</span>
+        <p>The screen asks you to retype your email address (and your second factor, if enabled), then deletes the account right away.</p>
+      </section>
+      <section class="case">
+        <span class="etiquette">02</span>
+        <h3>By email</h3>
+        <span class="delai mail">Without the app</span>
+        <a class="adresse" href="mailto:support@cartaverse.fr?subject=Delete%20my%20CartaVerse%20account">support@cartaverse.fr</a>
+        <p>Write from <strong>the email address of the account to delete</strong>, with the subject “Delete my CartaVerse account”.</p>
+        <p class="doux">The request is handled within the one-month period set by the GDPR (Article 12(3)), and in practice much faster. Writing from the account's address is how we check that the request really comes from you: otherwise, anyone could have someone else's account deleted.</p>
+      </section>
+    </div>
+
+    <h2><span class="num">03</span>What is deleted</h2>
+    <section class="case">
+      <ul class="coches">
+        <li>the account and its email address;</li>
+        <li>the subscription status;</li>
+        <li>the second-factor backup codes and the log of their attempts;</li>
+        <li>contributed scans and their images;</li>
+        <li>your collection sharing links, the trade offers you sent and received, and the reports you made;</li>
+        <li>your support requests and their screenshots;</li>
+        <li>the collection, decks and preferences stored on the device.</li>
+      </ul>
+    </section>
+
+    <h2><span class="num">04</span>What we do not promise</h2>
+    <section class="case corail">
+      <span class="etiquette">Good to know</span>
+      <ul>
+        <li>Our <strong>backups</strong> keep data for up to <strong>60 days</strong>: erasure there is complete at the latest <strong>90 days</strong> after the request. We do not make an archive expire faster than it does.</li>
+        <li>Another <strong>device that stays signed out</strong> is cleaned the next time it is opened, not before. No mechanism can erase a phone that is switched off.</li>
+        <li>Your <strong>subscription is not cancelled</strong> by deleting the account: manage it from your Google Play account.</li>
+      </ul>
+    </section>
+
+    <h2><span class="num">05</span>Delete your data without deleting your account</h2>
+    <section class="case sombre">
+      <p>This is a different action, and it exists too: <span class="chemin">Settings → Delete my data</span> empties the collection on the device and <strong>keeps</strong> the account.</p>
+    </section>
+  </section>
+</main>
 
 <footer>
-  Mis à jour le 4 novembre 2026 · Updated 4 November 2026<br>
-  CartaVerse — application de suivi de collections de cartes à jouer ·
-  trading card collection tracker.<br>
-  <a href="confidentialite">Politique de confidentialité · Privacy policy</a> ·
-  <a href="mailto:support@cartaverse.fr">support@cartaverse.fr</a>
+  <p>Mis à jour le 4 novembre 2026 · Updated 4 November 2026</p>
+  <p>CartaVerse — application de suivi de collections de cartes à jouer · trading card collection tracker.</p>
+  <p><a href="confidentialite">Politique de confidentialité · Privacy policy</a> · <a href="mailto:support@cartaverse.fr">support@cartaverse.fr</a></p>
 </footer>
 
-</main>
 </body>
 </html>
