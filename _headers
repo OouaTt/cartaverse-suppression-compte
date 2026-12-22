@@ -1,0 +1,12 @@
+# Story 0697 — mêmes en-têtes de sécurité que le site vitrine.
+# Aucun script. Les deux empreintes sont celles des blocs <style> d'index.html et
+# de confidentialite.html : modifier un de ces blocs oblige à les recalculer,
+# sinon la page s'affiche sans style. Contrôle : python3 verifier_entetes.py
+/*
+  Content-Security-Policy: default-src 'none'; style-src 'sha256-ELYcvfLRfvvvNmZ2pcMG8BCAzsQsSlYRBqtw7HAadzw='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin

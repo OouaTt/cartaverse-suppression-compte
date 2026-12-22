@@ -4,3 +4,4 @@ wrangler.jsonc
 wrangler.json
 wrangler.toml
 .assetsignore
+verifier_entetes.py
