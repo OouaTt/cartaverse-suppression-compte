@@ -125,25 +125,28 @@
 <h2 id="fr-1"><span class="num">01</span>Responsable du traitement</h2>
 <p>CartaVerse est une application mobile éditée par une micro-entreprise. Le responsable du traitement en est le titulaire : communiqué dès l'immatriculation ; adresse : communiqué dès l'immatriculation. Son identité complète figure dans les Mentions légales ; il est joignable à l'adresse indiquée au paragraphe 9.</p>
 <p>L'application s'appuie sur un serveur — Supabase, hébergé dans l'Union européenne — pour la gestion des comptes et la fourniture du catalogue. Une partie de vos données est donc conservée sur votre appareil, et une autre sur ce serveur : le paragraphe 2 dit laquelle est où.</p>
-<p>Le service est proposé en France, avec un compte à partir de 15 ans. Le catalogue est consultable sans compte.</p>
+<p>Le service est proposé en France, avec un compte à partir de 15 ans.</p>
 <h2 id="fr-2"><span class="num">02</span>Données collectées, et où elles se trouvent</h2>
 <p>a) Sur votre appareil, dans une base de données chiffrée (SQLCipher, AES-256) :</p>
 <ul>
   <li>Cartes ajoutées à votre collection (nom, numéro, extension, condition, langue, quantité, variante, gradation, inventaire, rareté)</li>
   <li>Decks créés et cartes associées</li>
+  <li>Liste de souhaits, alertes de prix et carnet de ventes</li>
   <li>Préférences de l'application (TCG actif, devise, thème)</li>
   <li>Clé de chiffrement de la base, dans le trousseau sécurisé de l'appareil (Android Keystore)</li>
 </ul>
-<p>Ces données-là ne sont jamais transmises à notre serveur : votre collection reste sur votre appareil. Deux exceptions, et seulement sur votre geste : « Partager par lien » et « Vendre dans la communauté » (ci-dessous).</p>
+<p>Ces données-là ne sont jamais transmises à notre serveur : votre collection reste sur votre appareil. Trois exceptions, et seulement sur votre geste : « Partager par lien », « Vendre dans la communauté » et la notification « Ventes de ma liste » (ci-dessous).</p>
 <p>b) Sur notre serveur, rattachées à votre compte :</p>
 <ul>
   <li>Adresse e-mail et identifiant de compte</li>
   <li>État de votre abonnement</li>
+  <li>Le nombre de cartes scannées, pour appliquer les limites</li>
   <li>Codes de secours du second facteur, et le journal de leurs tentatives d'utilisation</li>
   <li>Si vous utilisez « Partager par lien » : une copie des cartes que vous choisissez de partager (nom, extension, numéro, langue, état, variante, quantité, image, et valeur si vous incluez les prix), le nom affiché que vous choisissez, et la durée du partage. Ni votre adresse e-mail, ni vos prix d'achat, ni vos notes n'en font partie.</li>
   <li>Si vous proposez ou recevez un échange : les cartes demandées et offertes, les noms affichés, le message et la réponse.</li>
   <li>Les signalements que vous envoyez.</li>
   <li>Si vous utilisez la communauté : la date à laquelle vous avez déclaré avoir 18 ans et accepté ses conditions, et leur version ; votre pseudo ; vos annonces (la carte, son état ou sa note, le prix, votre texte et jusqu'à 4 photos) ; les messages échangés avec d'autres membres et les blocages ; les signalements que vous faites ou qui vous visent ; les décisions de modération qui vous concernent et vos contestations.</li>
+  <li>Si vous activez les notifications : l'identifiant de notification de votre appareil, la langue de l'application, et les événements à vous annoncer (le nom de la carte, le prix, le pseudo ; jamais le texte d'un message). Avec « Ventes de ma liste », aussi le jeu et l'identifiant des cartes de votre liste de souhaits.</li>
   <li>Si vous écrivez au support : le sujet, votre message, la carte concernée le cas échéant, une capture d'écran si vous en joignez une, et des informations techniques (version de l'application, système et sa version, modèle d'appareil, langue). Rien de votre collection, aucun identifiant publicitaire.</li>
   <li>Si vous utilisez l'estimation du grade : la date et l'heure de chaque estimation, pour appliquer la limite par jour. Ni photo ni résultat.</li>
 </ul>
@@ -151,13 +154,16 @@
 <p>d) Chez Ximilar, seulement si vous utilisez l'estimation du grade et l'avez acceptée : les deux photos de la carte, décrites au paragraphe 3.</p>
 <h2 id="fr-3"><span class="num">03</span>Ce qui ne quitte jamais votre appareil</h2>
 <p>Les photos prises pour scanner une carte sont analysées sur l'appareil. Elles ne sont envoyées à personne, et la capture est supprimée aussitôt le traitement terminé.</p>
+<p>Pour trouver la carte, l'application envoie à notre serveur le numéro lu sur la carte et une empreinte de l'image : une suite de nombres calculée sur l'appareil, qui n'est pas une photo. Le serveur la compare au catalogue et ne la conserve pas.</p>
 <p>Cela vaut pour les images, et seulement pour elles : le moteur de reconnaissance transmet par ailleurs à Google des données de fonctionnement, qui ne contiennent aucune image. Ce sont deux choses distinctes, et le paragraphe 4 décrit la seconde.</p>
 <p>Une exception, et seulement si vous l'acceptez : l'estimation du grade. Les deux photos de la carte (recto et verso), sans leurs métadonnées, sont envoyées par notre serveur à Ximilar, qui calcule l'estimation puis ne les conserve pas. Nous ne les gardons pas non plus, ni sur le serveur ni sur l'appareil. Un écran vous le demande avant le premier envoi ; sans votre accord, rien n'est envoyé, et vous pouvez retirer cet accord dans Réglages → Sauvegarde et transfert.</p>
 <h2 id="fr-4"><span class="num">04</span>Destinataires et services tiers</h2>
 <p>Google — moteur de reconnaissance de texte (ML Kit).<br>
 À chaque utilisation du scan, ML Kit transmet à Google des données de diagnostic et d'usage : informations d'appareil (fabricant, modèle, version et build du système), accélérateurs matériels disponibles, nom de paquet et version de l'application, métriques de latence et de performance, configuration des appels (format et résolution d'image), codes d'erreur et types d'événements. Sur Android s'y ajoutent des identifiants par installation, à fin de diagnostic. Dans les termes de Google, ces données sont chiffrées en transit et ne sont pas transférées à des tiers. Cette collecte ne peut pas être désactivée, et elle ne porte pas sur les images.</p>
-<p>OVH — envoi des courriels du support.<br>
-Quand vous écrivez au support, votre demande nous est transmise par courriel, et un accusé de réception vous est envoyé, par le service de messagerie d'OVH (France).</p>
+<p>Google — notifications (Firebase Cloud Messaging).<br>
+Seulement si vous activez les notifications : notre serveur demande à Google de réveiller votre appareil. Google reçoit l'identifiant de notification de l'appareil et l'heure de ce réveil, qui est vide : ni carte, ni prix, ni pseudo, ni message. L'application lit ensuite le détail sur notre serveur.</p>
+<p>OVH — courriels et sauvegardes.<br>
+Les courriels de votre compte (inscription, mot de passe, connexion) et ceux du support passent par le service de messagerie d'OVH (France). OVH stocke aussi, en France, les sauvegardes de notre base de données, que nous chiffrons avant de les lui envoyer.</p>
 <p>RevenueCat — gestion de l'abonnement.<br>
 Si l'abonnement est activé dans la version que vous utilisez, ouvrir l'écran d'abonnement transmet à RevenueCat votre identifiant de compte et l'état de vos achats. Tant que l'abonnement n'est pas activé, ce service n'est jamais contacté.</p>
 <p>Ximilar — estimation du grade.<br>
@@ -201,39 +207,40 @@ Notre serveur prévient l'éditeur sur un salon privé de Discord (Discord Inc.,
   <li>Sécuriser l'accès à votre compte : second facteur, codes de secours, journal de leurs tentatives d'utilisation — intérêt légitime à protéger les comptes (article 6.1.f).</li>
   <li>Télémétrie du moteur de reconnaissance : diagnostic et analyse d'usage de ce moteur, par Google et pour son propre compte — intérêt légitime au fonctionnement de la bibliothèque qui rend le scan possible (article 6.1.f). Cette collecte n'est pas désactivable par l'application.</li>
   <li>Partager par lien et proposer des échanges, à votre demande — exécution du contrat (article 6.1.b). Les signalements et la limite de propositions par jour servent à prévenir les abus — intérêt légitime (article 6.1.f).</li>
+  <li>Envoyer des notifications — votre consentement (article 6.1.a), donné pour chaque usage et retirable à tout moment dans Réglages → Notifications.</li>
   <li>Répondre à vos demandes au support — exécution du contrat (article 6.1.b).</li>
   <li>Estimer le grade d'une carte, à votre demande et après votre accord — exécution du contrat (article 6.1.b). La limite d'estimations par jour sert à maîtriser le coût du service — intérêt légitime (article 6.1.f).</li>
   <li>Vendre et acheter dans la communauté, à votre demande — exécution du contrat (article 6.1.b). La modération, les signalements et le journal des décisions servent la sécurité des membres et répondent au règlement européen sur les services numériques — intérêt légitime et obligation légale (articles 6.1.f et 6.1.c).</li>
   <li>Traiter vos demandes d'exercice de droits — obligation légale (article 6.1.c).</li>
 </ul>
-<p>Aucune donnée n'est utilisée à des fins publicitaires, ni vendue, ni partagée avec un courtier de données. Aucune décision automatisée produisant des effets juridiques à votre égard n'est prise, et il n'y a pas de profilage. Seule la modération de la communauté prend des décisions automatiques (refuser ou masquer une annonce, suspendre un compte quelques heures) : chacune vous est expliquée et peut être contestée auprès d'une personne.</p>
+<p>Aucune donnée n'est utilisée à des fins publicitaires, ni vendue, ni partagée avec un courtier de données. Aucune décision automatisée produisant des effets juridiques à votre égard n'est prise, et il n'y a pas de profilage. Seule la modération de la communauté prend des décisions automatiques (refuser ou masquer une annonce ou un partage, geler une conversation, suspendre un compte 24 heures) : chacune vous est expliquée et peut être contestée auprès d'une personne.</p>
 <h2 id="fr-6"><span class="num">06</span>Durée de conservation</h2>
 <p>Sur votre appareil : indéfiniment, jusqu'à ce que vous les supprimiez depuis Réglages → Sauvegarde et transfert → Supprimer mes données, ou jusqu'à la désinstallation de l'application.</p>
-<p>Sur notre serveur : aussi longtemps que votre compte existe. Sa suppression est immédiate et se fait depuis l'application (paragraphe 7).</p>
+<p>Sur notre serveur : aussi longtemps que votre compte existe. Sa suppression se demande comme l'explique le paragraphe 7, et intervient dans le mois.</p>
 <p>Demandes au support et captures jointes : aussi longtemps que votre compte existe ; elles sont effacées avec lui.</p>
 <p>Partages : jusqu'à ce que vous les arrêtiez, jusqu'à leur expiration (7 jours, 30 jours ou sans limite, à votre choix) ou jusqu'à la suppression de votre compte. Propositions d'échange : 90 jours après leur réponse (ou après leur envoi si elles restent sans réponse), ou jusqu'à la suppression du compte de l'une des deux parties.</p>
 <p>Estimation du grade : les photos ne sont gardées ni par nous ni par Ximilar ; la date et l'heure de chaque estimation, 62 jours.</p>
+<p>Notifications : l'identifiant de l'appareil, jusqu'à ce que vous les coupiez, que vous vous déconnectiez, ou 60 jours sans ouvrir l'application ; les événements, 30 jours.</p>
 <p>Communauté : un brouillon abandonné, 2 jours ; une annonce vendue, retirée, refusée, masquée ou expirée, et ses photos, 30 jours ; une conversation, 6 mois après son dernier message ; les signalements, le journal de modération et les contestations, 1 an. Tout est effacé avec votre compte.</p>
-<p>Dans nos sauvegardes : au plus 60 jours. Une suppression demandée est donc effective immédiatement sur le service, et complète — copies de sauvegarde comprises — dans un délai maximal de 90 jours. Nous ne prétendons pas faire disparaître une archive plus vite qu'elle n'expire.</p>
+<p>Dans nos sauvegardes : au plus 30 jours. L'effacement d'un compte est donc complet, copies de sauvegarde comprises, au plus tard 60 jours après la demande. Nous ne prétendons pas faire disparaître une archive plus vite qu'elle n'expire.</p>
 <h2 id="fr-7"><span class="num">07</span>Vos droits (RGPD)</h2>
 <p>Conformément au Règlement Général sur la Protection des Données, vous disposez des droits suivants :</p>
 <ul>
   <li>Droit d'accès : toutes vos données de collection sont visibles dans l'application.</li>
   <li>Droit à la portabilité : exportez votre collection au format CSV depuis Réglages → Données → Exporter.</li>
   <li>Droit de rectification : modifiez vos cartes directement dans l'application.</li>
-  <li>Droit à l'effacement : voir ci-dessous, car ce bouton ne fait pas tout.</li>
+  <li>Droit à l'effacement : voir ci-dessous.</li>
   <li>Droit à la limitation du traitement et droit d'opposition à un traitement fondé sur notre intérêt légitime — écrivez-nous, nous examinons la demande et répondons dans le même délai.</li>
 </ul>
 <p>Deux gestes distincts, et il vaut mieux savoir lequel vous voulez.</p>
 <ul>
   <li>« Supprimer mes données » (Réglages → Sauvegarde et transfert) vide la base locale de votre appareil : collection, decks, préférences. Votre compte est conservé, et vous restez connecté.</li>
-  <li>« Supprimer mon compte » (Réglages → Compte) supprime le compte lui-même, immédiatement : adresse e-mail, abonnement, codes de secours du second facteur, scans contribués et leurs images. L'appareil est effacé dans le même mouvement.</li>
+  <li>La suppression du compte lui-même se demande par e-mail, à l'adresse du paragraphe 9, depuis l'adresse du compte : adresse e-mail, abonnement, codes de secours du second facteur, scans contribués et leurs images sont supprimés, dans le délai d'un mois prévu par le règlement. Dans l'application, Réglages → Compte → « Supprimer mon compte » ouvre la page qui explique la démarche. Pour effacer aussi ce téléphone, choisissez « Effacer et se déconnecter » (Réglages → Compte → Se déconnecter).</li>
 </ul>
-<p>Vous pouvez aussi demander la suppression du compte par e-mail, à l'adresse du paragraphe 9 : la demande est alors traitée dans le délai d'un mois prévu par le règlement.</p>
 <p>Ce que la suppression du compte ne fait pas :</p>
 <ul>
   <li>elle ne résilie pas votre abonnement, qui se gère depuis votre compte Google Play ;</li>
-  <li>un autre appareil resté déconnecté est nettoyé à sa prochaine ouverture, pas avant.</li>
+  <li>un appareil resté déconnecté est nettoyé à sa prochaine ouverture, pas avant.</li>
 </ul>
 <p>Et si vous supprimez seulement vos données, deux éléments sont conservés sur le serveur, pour des raisons précises :</p>
 <ul>
@@ -277,25 +284,28 @@ Notre serveur prévient l'éditeur sur un salon privé de Discord (Discord Inc.,
 <h2 id="en-1"><span class="num">01</span>Data controller</h2>
 <p>CartaVerse is a mobile app published by a micro-enterprise. The data controller is its owner: to be provided upon registration; address: to be provided upon registration. Their full identity is given in the Legal notice; they can be reached at the address given in section 9.</p>
 <p>The app relies on a server — Supabase, hosted in the European Union — for account management and for providing the catalogue. Part of your data is therefore kept on your device, and another part on this server: section 2 says which is where.</p>
-<p>The service is offered in France, with an account from the age of 15. The catalogue can be browsed without an account.</p>
+<p>The service is offered in France, with an account from the age of 15.</p>
 <h2 id="en-2"><span class="num">02</span>Data collected, and where it is</h2>
 <p>a) On your device, in an encrypted database (SQLCipher, AES-256):</p>
 <ul>
   <li>Cards added to your collection (name, number, set, condition, language, quantity, variant, grading, inventory, rarity)</li>
   <li>Decks you create and their cards</li>
+  <li>Wish list, price alerts and sales log</li>
   <li>App preferences (active TCG, currency, theme)</li>
   <li>The database encryption key, in the device’s secure keystore (Android Keystore)</li>
 </ul>
-<p>This data is never sent to our server: your collection stays on your device. There are two exceptions, and only when you act: “Share by link” and “Sell in the community” (below).</p>
+<p>This data is never sent to our server: your collection stays on your device. There are three exceptions, and only when you act: “Share by link”, “Sell in the community” and the “Sales from my list” notification (below).</p>
 <p>b) On our server, linked to your account:</p>
 <ul>
   <li>Email address and account identifier</li>
   <li>Status of your subscription</li>
+  <li>The number of cards scanned, to apply the limits</li>
   <li>Recovery codes for your second factor, and the log of attempts to use them</li>
   <li>If you use “Share by link”: a copy of the cards you choose to share (name, set, number, language, condition, variant, quantity, image, and value if you include prices), the display name you choose, and the duration of the share. Neither your email address, nor your purchase prices, nor your notes are included.</li>
   <li>If you propose or receive a trade: the cards asked for and offered, the display names, the message and the answer.</li>
   <li>The reports you send.</li>
   <li>If you use the community: the date on which you declared you are 18 or older and accepted its terms, and their version; your username; your listings (the card, its condition or grade, the price, your text and up to 4 photos); the messages exchanged with other members and blocks; the reports you make or that concern you; the moderation decisions concerning you and your appeals.</li>
+  <li>If you turn on notifications: your device’s notification identifier, the app language, and the events to tell you about (card name, price, username; never the text of a message). With “Sales from my list”, also the game and identifier of the cards in your wish list.</li>
   <li>If you write to support: the topic, your message, the card concerned where applicable, a screenshot if you attach one, and technical information (app version, operating system and its version, device model, language). Nothing from your collection, no advertising identifier.</li>
   <li>If you use the grade estimate: the date and time of each estimate, to apply the daily limit. No photo, no result.</li>
 </ul>
@@ -303,13 +313,16 @@ Notre serveur prévient l'éditeur sur un salon privé de Discord (Discord Inc.,
 <p>d) At Ximilar, only if you use the grade estimate and have accepted it: the two photos of the card, described in section 3.</p>
 <h2 id="en-3"><span class="num">03</span>What never leaves your device</h2>
 <p>Photos taken to scan a card are analysed on the device. They are sent to no one, and the capture is deleted as soon as processing ends.</p>
+<p>To find the card, the app sends our server the number read on the card and a fingerprint of the image: a series of numbers computed on the device, which is not a photo. The server compares it with the catalogue and does not keep it.</p>
 <p>This applies to images, and only to them: the recognition engine separately sends Google operating data, which contains no image. These are two different things, and section 4 describes the second.</p>
 <p>One exception, and only if you accept it: the grade estimate. The two photos of the card (front and back), without their metadata, are sent by our server to Ximilar, which computes the estimate and then does not keep them. We do not keep them either, neither on the server nor on the device. A screen asks you before the first upload; without your consent, nothing is sent, and you can withdraw it in Settings → Backup and transfer.</p>
 <h2 id="en-4"><span class="num">04</span>Recipients and third-party services</h2>
 <p>Google — text recognition engine (ML Kit).<br>
 Each time the scan is used, ML Kit sends Google diagnostic and usage data: device information (manufacturer, model, operating system version and build), available hardware accelerators, app package name and version, latency and performance metrics, call configuration (image format and resolution), error codes and event types. On Android, per-installation identifiers are added for diagnostic purposes. In Google’s terms, this data is encrypted in transit and is not transferred to third parties. This collection cannot be turned off, and it does not include images.</p>
-<p>OVH — sending support emails.<br>
-When you write to support, your request is forwarded to us by email, and an acknowledgement is sent to you, through the email service of OVH (France).</p>
+<p>Google — notifications (Firebase Cloud Messaging).<br>
+Only if you turn on notifications: our server asks Google to wake your device. Google receives the device’s notification identifier and the time of this wake-up, which is empty: no card, no price, no username, no message. The app then reads the details from our server.</p>
+<p>OVH — emails and backups.<br>
+Emails about your account (sign-up, password, sign-in) and support emails go through the email service of OVH (France). OVH also stores, in France, the backups of our database, which we encrypt before sending them.</p>
 <p>RevenueCat — subscription management.<br>
 If the subscription is enabled in the version you use, opening the subscription screen sends RevenueCat your account identifier and the status of your purchases. As long as the subscription is not enabled, this service is never contacted.</p>
 <p>Ximilar — grade estimate.<br>
@@ -353,39 +366,40 @@ Our server notifies the publisher in a private Discord channel (Discord Inc., Un
   <li>Securing access to your account: second factor, recovery codes, log of attempts to use them — legitimate interest in protecting accounts (article 6.1.f).</li>
   <li>Telemetry of the recognition engine: diagnostics and usage analysis of that engine, by Google and on its own behalf — legitimate interest in the operation of the library that makes scanning possible (article 6.1.f). The app cannot turn this collection off.</li>
   <li>Sharing by link and proposing trades, at your request — performance of the contract (article 6.1.b). Reports and the daily limit on proposals serve to prevent abuse — legitimate interest (article 6.1.f).</li>
+  <li>Sending notifications — your consent (article 6.1.a), given for each use and withdrawable at any time in Settings → Notifications.</li>
   <li>Answering your support requests — performance of the contract (article 6.1.b).</li>
   <li>Estimating the grade of a card, at your request and with your consent — performance of the contract (article 6.1.b). The daily limit on estimates serves to control the cost of the service — legitimate interest (article 6.1.f).</li>
   <li>Selling and buying in the community, at your request — performance of the contract (article 6.1.b). Moderation, reports and the decision log serve the safety of members and meet the EU Digital Services Act — legitimate interest and legal obligation (articles 6.1.f and 6.1.c).</li>
   <li>Handling your requests to exercise your rights — legal obligation (article 6.1.c).</li>
 </ul>
-<p>No data is used for advertising, sold, or shared with a data broker. No automated decision producing legal effects concerning you is made, and there is no profiling. Only community moderation takes automatic decisions (rejecting or hiding a listing, suspending an account for a few hours): each one is explained to you and can be appealed to a person.</p>
+<p>No data is used for advertising, sold, or shared with a data broker. No automated decision producing legal effects concerning you is made, and there is no profiling. Only community moderation takes automatic decisions (rejecting or hiding a listing or a share, freezing a conversation, suspending an account for 24 hours): each one is explained to you and can be appealed to a person.</p>
 <h2 id="en-6"><span class="num">06</span>Retention period</h2>
 <p>On your device: indefinitely, until you delete it from Settings → Backup and transfer → Delete my data, or until the app is uninstalled.</p>
-<p>On our server: as long as your account exists. Deleting it is immediate and is done from the app (section 7).</p>
+<p>On our server: as long as your account exists. Deleting it is requested as section 7 explains, and takes place within one month.</p>
 <p>Support requests and attached screenshots: as long as your account exists; they are deleted with it.</p>
 <p>Shares: until you stop them, until they expire (7 days, 30 days or no limit, as you choose) or until your account is deleted. Trade proposals: 90 days after their answer (or after they were sent if they remain unanswered), or until the account of either party is deleted.</p>
 <p>Grade estimate: the photos are kept neither by us nor by Ximilar; the date and time of each estimate, 62 days.</p>
+<p>Notifications: the device identifier, until you turn them off, sign out, or 60 days without opening the app; the events, 30 days.</p>
 <p>Community: an abandoned draft, 2 days; a sold, withdrawn, rejected, hidden or expired listing, and its photos, 30 days; a conversation, 6 months after its last message; reports, the moderation log and appeals, 1 year. Everything is deleted with your account.</p>
-<p>In our backups: at most 60 days. A requested deletion is therefore effective immediately on the service, and complete — backup copies included — within at most 90 days. We do not claim to make an archive disappear faster than it expires.</p>
+<p>In our backups: at most 30 days. Erasure of an account is therefore complete, backup copies included, no later than 60 days after the request. We do not claim to make an archive disappear faster than it expires.</p>
 <h2 id="en-7"><span class="num">07</span>Your rights (GDPR)</h2>
 <p>Under the General Data Protection Regulation, you have the following rights:</p>
 <ul>
   <li>Right of access: all your collection data is visible in the app.</li>
   <li>Right to data portability: export your collection as CSV from Settings → Data → Export.</li>
   <li>Right to rectification: edit your cards directly in the app.</li>
-  <li>Right to erasure: see below, because that button does not do everything.</li>
+  <li>Right to erasure: see below.</li>
   <li>Right to restriction of processing and right to object to processing based on our legitimate interest — write to us, we review the request and reply within the same time limit.</li>
 </ul>
 <p>Two separate actions, and it is better to know which one you want.</p>
 <ul>
   <li>“Delete my data” (Settings → Backup and transfer) empties your device’s local database: collection, decks, preferences. Your account is kept, and you stay signed in.</li>
-  <li>“Delete my account” (Settings → Account) deletes the account itself, immediately: email address, subscription, second-factor recovery codes, contributed scans and their images. The device is wiped at the same time.</li>
+  <li>Deleting the account itself is requested by email, at the address in section 9, from the account’s email address: email address, subscription, second-factor recovery codes, contributed scans and their images are deleted within the one month provided by the regulation. In the app, Settings → Account → “Delete my account” opens the page that explains the process. To wipe this phone too, choose “Erase and sign out” (Settings → Account → Sign out).</li>
 </ul>
-<p>You can also request deletion of your account by email, at the address in section 9: the request is then handled within the one month provided by the regulation.</p>
 <p>What account deletion does not do:</p>
 <ul>
   <li>it does not cancel your subscription, which is managed from your Google Play account;</li>
-  <li>another device that stayed offline is cleaned the next time it opens, not before.</li>
+  <li>a device that stayed offline is cleaned the next time it opens, not before.</li>
 </ul>
 <p>And if you only delete your data, two items are kept on the server, for specific reasons:</p>
 <ul>
